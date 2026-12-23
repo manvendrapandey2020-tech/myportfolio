@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prabhat Krishna Pandey | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Color palette & spacing variables */
+    :root {
+      --bg-main: #000000;
+      --bg-card: #111827;
+      --bg-edu: #1e293b;
+      --bg-pill: #182234;
+      --border-subtle: #263244;
+      --border-line: #1f2937;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .nav-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-logo {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Main Section Layout */
+    section {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 64px 22px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border-line);
+      width: 100%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 36px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-title span {
+      display: inline-block;
+      padding-bottom: 8px;
+      border-bottom: 3px solid var(--text-primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding-top: 72px;
+      padding-bottom: 72px;
+    }
+
+    .profile-wrapper {
+      width: 196px;
+      height: 196px;
+      margin: 0 auto 28px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent), #0ea5e9, #1e293b);
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.22);
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      background-color: #111827;
+    }
+
+    .greeting {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-height: 2.6rem;
+      margin-bottom: 10px;
+    }
+
+    .cursor {
+      display: inline-block;
+      margin-left: 2px;
+      color: var(--accent);
+      animation: blink 0.85s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .hero-name {
+      font-size: 2.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .hero-tagline {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* About Section */
+    .about-text {
+      text-align: center;
+      font-size: 1.06rem;
+      color: var(--text-secondary);
+      max-width: 720px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* Tech Stack Section */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .skill-pill {
+      background-color: var(--bg-pill);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .skill-pill:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    /* Education Section */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .edu-card {
+      background-color: var(--bg-edu);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .edu-level {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .edu-sub {
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .edu-school {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .edu-grade {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Achievements & Experience Section */
+    .achievements-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .achievement-item {
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+    }
+
+    .achievement-item h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .achievement-item h3 span {
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .achievement-item p {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+
+    /* Projects Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 14px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-subtle);
+    }
+
+    .project-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .project-title span {
+      font-size: 0.95rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .project-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      line-height: 1.65;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      background-color: #1f2937;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .github-btn {
+      display: inline-block;
+      align-self: flex-start;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 9px 18px;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .github-btn:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #000000;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      text-align: center;
+    }
+
+    .contact-sub {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 560px;
+      margin: -14px auto 30px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .contact-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 26px 20px;
+      border-top: 1px solid var(--border-line);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    footer .heart {
+      color: var(--accent);
+    }
+
+    /* Responsive adjustments for mobile */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: 0.82rem;
+      }
+
+      .edu-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-name {
+        font-size: 1.75rem;
+      }
+
+      .section-title {
+        font-size: 1.7rem;
+      }
+
+      section {
+        padding: 50px 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-logo {
+        display: none;
+      }
+
+      .nav-container {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">Prabhat<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="profile-wrapper">
+      <img src="profile.jpg" alt="Prabhat Krishna Pandey" class="profile-img" />
+    </div>
+    <div class="greeting">
+      <span id="typed-text">Hi!</span><span class="cursor">|</span>
+    </div>
+    <h1 class="hero-name">My name is Prabhat Krishna Pandey</h1>
+    <p class="hero-tagline">Welcome to my Portfolio!</p>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- About Me Section -->
+  <section id="about">
+    <h2 class="section-title"><span>About me</span></h2>
+    <p class="about-text">
+      Computer Science &amp; Engineering undergraduate at Jaypee Institute of Information Technology (JIIT), Sector 62, Noida, with a strong foundation in C++, Java, Python, Data Structures &amp; Algorithms, and relational databases. Experienced through hands-on internships in Java Development, Data Science, and Cybersecurity, along with competitive programming and hackathons like the Smart India Hackathon. Focused on writing clean code and building practical, reliable software solutions.
+    </p>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Tech Stack Section -->
+  <section id="skills">
+    <h2 class="section-title"><span>Tech Stack</span></h2>
+    <div class="skills-grid">
+      <div class="skill-pill">C++</div>
+      <div class="skill-pill">Java</div>
+      <div class="skill-pill">Python</div>
+      <div class="skill-pill">C</div>
+      <div class="skill-pill">SQL (MySQL)</div>
+      <div class="skill-pill">HTML5</div>
+      <div class="skill-pill">CSS3</div>
+      <div class="skill-pill">JavaScript</div>
+      <div class="skill-pill">Linux &amp; Bash</div>
+      <div class="skill-pill">Git &amp; GitHub</div>
+      <div class="skill-pill">Google Cloud</div>
+      <div class="skill-pill">Burp Suite</div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Education Section -->
+  <section id="education">
+    <h2 class="section-title"><span>My Education</span></h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div>
+          <h3 class="edu-level">Class - X</h3>
+        </div>
+        <p class="edu-school">Mercy Memorial School<br />Kanpur, Uttar Pradesh</p>
+        <p class="edu-grade">Grade - 94%</p>
+      </div>
+
+      <div class="edu-card">
+        <div>
+          <h3 class="edu-level">Class - XII</h3>
+        </div>
+        <p class="edu-school">Mercy Memorial School<br />Kanpur, Uttar Pradesh</p>
+        <p class="edu-grade">Grade - 96%</p>
+      </div>
+
+      <div class="edu-card">
+        <div>
+          <h3 class="edu-level">B.Tech CSE</h3>
+          <p class="edu-sub">(Computer Science and Engineering)</p>
+        </div>
+        <p class="edu-school">Jaypee Institute of Information Technology (JIIT), Noida</p>
+        <p class="edu-grade">CGPA - 9.0+</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Achievements & Experience Section -->
+  <section id="achievements">
+    <h2 class="section-title"><span>Achievements &amp; Experience</span></h2>
+    <div class="achievements-list">
+      <div class="achievement-item">
+        <h3>Smart India Hackathon <span>(JIIT Sector 62)</span></h3>
+        <p>Participated in the Smart India Hackathon (SIH), collaborating in a team to design and pitch practical software solutions for real-world problem statements.</p>
+      </div>
+
+      <div class="achievement-item">
+        <h3>Cybersecurity Virtual Internship <span>(Team Cyber Secured India)</span></h3>
+        <p>Completed hands-on security labs covering Cisco networking modules, OverTheWire Bandit Linux challenges, TryHackMe reconnaissance rooms, and Burp Suite web testing.</p>
+      </div>
+
+      <div class="achievement-item">
+        <h3>Java &amp; Data Science Internships <span>(Oasis Infobyte &amp; Cognifyz)</span></h3>
+        <p>Built five core Java applications during the OIBSIP internship and completed a three-level data analysis project on the Cognifyz Restaurant Dataset.</p>
+      </div>
+
+      <div class="achievement-item">
+        <h3>Campus Leadership &amp; Technical Clubs <span>(GfG &amp; SILICA)</span></h3>
+        <p>Former GeeksforGeeks Campus Mantri leading student outreach initiatives, and active member of SILICA, the electronics and semiconductor club at JIIT Noida.</p>
+      </div>
+
+      <div class="achievement-item">
+        <h3>Competitive Programming &amp; DSA</h3>
+        <p>Regularly practice algorithmic problem-solving in C++ on LeetCode and compete in CodeChef Starters contests, building strong foundations in data structures.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Featured Projects Section -->
+  <section id="projects">
+    <h2 class="section-title"><span>Featured Projects</span></h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div>
+          <h3 class="project-title">EventFlow <span>(Event Management DB)</span></h3>
+          <p class="project-desc">
+            A normalized relational database system built in MySQL with automated triggers, stored functions, and stored procedures to manage college events, teams, judges, sponsors, and scoring.
+          </p>
+          <div class="project-tags">
+            <span class="tag">MySQL</span>
+            <span class="tag">Triggers</span>
+            <span class="tag">Stored Procedures</span>
+            <span class="tag">DBMS</span>
+          </div>
+        </div>
+        <a href="https://github.com/manvendrapandey2020-tech" target="_blank" rel="noopener noreferrer" class="github-btn">View on GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <h3 class="project-title">Java Application Suite <span>(OIBSIP)</span></h3>
+          <p class="project-desc">
+            A collection of five object-oriented Java applications: Online Reservation System, ATM Interface, Online Examination System, Digital Library Manager, and Number Guessing Game.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Java</span>
+            <span class="tag">OOP</span>
+            <span class="tag">Core Java</span>
+          </div>
+        </div>
+        <a href="https://github.com/manvendrapandey2020-tech/OIBSIP" target="_blank" rel="noopener noreferrer" class="github-btn">View on GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <h3 class="project-title">Restaurant Data Analysis <span>(Cognifyz)</span></h3>
+          <p class="project-desc">
+            Three-level data science workflow analyzing restaurant ratings, cuisine distributions, pricing patterns, and geospatial trends using Python data analysis libraries.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Data Science</span>
+          </div>
+        </div>
+        <a href="https://github.com/manvendrapandey2020-tech" target="_blank" rel="noopener noreferrer" class="github-btn">View on GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <h3 class="project-title">Supply Chain Security Study <span>(Cybersecurity)</span></h3>
+          <p class="project-desc">
+            Technical analysis of software supply chain and infrastructure attacks (including MOVEit Transfer) mapped to NIST SSDF defensive frameworks and Indian cyber laws.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Cybersecurity</span>
+            <span class="tag">NIST SSDF</span>
+            <span class="tag">Burp Suite</span>
+          </div>
+        </div>
+        <a href="https://github.com/manvendrapandey2020-tech" target="_blank" rel="noopener noreferrer" class="github-btn">View on GitHub</a>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <h2 class="section-title"><span>Get In Touch</span></h2>
+    <p class="contact-sub">
+      I'm always open to discussing new projects, internships, or tech collaborations.
+    </p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/prabhatkrishnapandey" target="_blank" rel="noopener noreferrer" class="contact-btn">
+        <svg viewBox="0 0 24 24" fill="#0a66c2" aria-hidden="true">
+          <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17.34V10.17H5.96V17.34H8.34M7.15 9.19A1.38 1.38 0 1 0 7.15 6.43A1.38 1.38 0 0 0 7.15 9.19M18.04 17.34V13.4C18.04 11.29 16.91 10.31 15.41 10.31C14.19 10.31 13.65 10.98 13.35 11.45V10.17H10.97C11 10.84 10.97 17.34 10.97 17.34H13.35V13.33C13.35 13.12 13.37 12.9 13.43 12.75C13.6 12.33 13.99 11.89 14.64 11.89C15.49 11.89 15.83 12.54 15.83 13.49V17.34H18.04Z"/>
+        </svg>
+        LinkedIn
+      </a>
+
+      <a href="https://github.com/manvendrapandey2020-tech" target="_blank" rel="noopener noreferrer" class="contact-btn">
+        <svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+        </svg>
+        GitHub
+      </a>
+
+      <a href="mailto:manvendrapandey2020@gmail.com" class="contact-btn">
+        <svg viewBox="0 0 24 24" fill="#38bdf8" aria-hidden="true">
+          <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"/>
+        </svg>
+        manvendrapandey2020@gmail.com
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    Made with <span class="heart">&hearts;</span> by Prabhat Krishna Pandey
+  </footer>
+
+  <!-- Simple Typing Effect Script -->
+  <script>
+    const words = ["Hi!", "Hello!", "Namaste!"];
+    const typedText = document.getElementById("typed-text");
+    let wordIndex = 0;
+    let charIndex = words[0].length;
+    let isDeleting = false;
+
+    function typeEffect() {
+      const currentWord = words[wordIndex];
+      if (!isDeleting) {
+        typedText.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === currentWord.length) {
+          isDeleting = true;
+          setTimeout(typeEffect, 1600);
+          return;
+        }
+      } else {
+        typedText.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          isDeleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+        }
+      }
+      setTimeout(typeEffect, isDeleting ? 70 : 120);
+    }
+
+    setTimeout(() => {
+      isDeleting = true;
+      typeEffect();
+    }, 1800);
+  </script>
+
+</body>
+</html>
